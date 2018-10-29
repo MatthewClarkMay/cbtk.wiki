@@ -28,4 +28,31 @@ optional arguments:
                         --get_directory
   -lf LOGFILE, --logfile LOGFILE
                         Destination log file (defaults to cwd/get_dir.log)
+```   
+
+## Examples   
+### Single Host
+```
+./get_dir.py -hn ACME1 -gd C:/Windows/Prefetch -dst ./pf
+Downloading Directory Contents - ACME1: C:\Windows\Prefetch\
+Getting: ATOM.EXE-2456D6B9.pf
+Getting: CHROME.EXE-D999B1BB.pf
+Getting: SVCHOST.EXE-1B05CB32.pf
+...
+All jobs finished - Exiting now
+```   
+### Multi Host
+NOTE: hostlist.txt is a simple text file of hostnames separated by a newline - The script will ignore blank lines and repeat hostnames.   
+```
+ ./get_dir.py -hl hostlist.txt -gd C:/Windows/Prefetch -dst ./pf
+Sensor query did not return any results - FAKEHOST
+Sensor is offline - ACMEOFFLINE
+Downloading Directory Contents - ACME1: C:\Windows\Prefetch\
+Downloading Directory Contents - ACME2: C:\Windows\Prefetch\
+Downloading Directory Contents - ACME3: C:\Windows\Prefetch\
+Getting: ATOM.EXE-2456D6B9.pf
+Getting: CHROME.EXE-D999B1BB.pf
+Getting: SVCHOST.EXE-1B05CB32.pf
+...
+All jobs finished - Exiting now
 ```
