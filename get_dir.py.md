@@ -1,4 +1,4 @@
-By default the CB Response Go-Live UI only allows the user to download one file at a time using the `get <filename>` syntax. This script allows the user to supply an entire directory to download, and optionally one host, or a list of several. The -r flag can be used to recursively download entire directory trees.   
+By default the CB Response Go-Live UI only allows the user to download one file at a time using the `get <filename>` syntax. This script allows the user to supply an entire directory to download, and optionally one host, or a list of several. The `-r` flag can be used to recursively download entire directory trees.   
 
 My intention is to soon add wildcard matching, and a config file for multi directory downloads, similar to [image_export.py](https://github.com/log2timeline/plaso/wiki/Using-image_export).   
 
