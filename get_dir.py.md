@@ -5,7 +5,8 @@ My intention is to soon add wildcard matching, and a config file for multi direc
 With the config file addition an incident responder will hopefully be able to perform full initial artifact acquisitions through the CB API.   
 
 ## Usage
-$ ./get_dir.py -h
+```
+./get_dir.py -h
 usage: get_dir.py [-h] [-hn HOSTNAME] [-hl HOSTLIST] [-gd GET_DIRECTORY]
                   [-dst DSTPATH] [-r] [-lf LOGFILE]
 
@@ -26,4 +27,5 @@ optional arguments:
   -r, --recurse         Recursive flag for use with --list_direcrory and
                         --get_directory
   -lf LOGFILE, --logfile LOGFILE
-                        Destination log file (defaults to cwd/get_dir.log)   
+                        Destination log file (defaults to cwd/get_dir.log)
+```
