@@ -1,3 +1,3 @@
-- [ReadTheDocs](https://cbapi.readthedocs.io/en/latest/index.html) - Great documentation on most (if not all) aspects of the Carbon Black API for Python
-- [cbapi GitHub](https://github.com/carbonblack/cbapi-python)
-- [Example Scripts](https://github.com/carbonblack/cbapi-python/tree/master/examples) - Tons of example scripts to reference / use
+- [ReadTheDocs](https://cbapi.readthedocs.io/en/latest/index.html) - Great documentation on most (if not all) aspects of the Carbon Black API for Python.
+- [cbapi GitHub](https://github.com/carbonblack/cbapi-python) - Official cbapi GitHub repository.
+- [Example Scripts](https://github.com/carbonblack/cbapi-python/tree/master/examples) - Tons of example scripts to reference / use.
