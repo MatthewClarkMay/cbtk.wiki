@@ -23,7 +23,7 @@ pipenv shell
 ```
 sudo pip3 install -r requirements.txt
 ```
-Configure cbapi credentials for each platform - If you have moved the UI/API port from standard 443 to another, 8443 for example, you will have to include this at the end of your server URL (https://carbonblack.mydomain.com:8443)
+Configure cbapi credentials for each platform - If you have moved the UI/API port from standard 443 to another, 8443 for example, you will have to include this at the end of your server URL (https://carbonblack.mydomain.com:8443). These credentials are stored at `~/.carbonblack/credentials.response`.
 ```
 cbapi-response configure
 ```
