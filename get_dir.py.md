@@ -56,3 +56,23 @@ Getting: SVCHOST.EXE-1B05CB32.pf
 ...
 All jobs finished - Exiting now
 ```
+## Pro-Tips
+### get_dir.log Sample
+```
+ERROR:root:Sensor query did not return any results - hostname:FAKEHOST
+ERROR:root:Sensor is offline - ACMEOFFLINE derived from hostname:ACMEOFFLINE
+ERROR:root:Win32 error code 0x80070003 (ERROR_PATH_NOT_FOUND) - C:\Windows\Prefetch\ - ACME2
+ERROR:root:Win32 error code 0x80070003 (ERROR_PATH_NOT_FOUND) - C:\Windows\Prefetch\ - ACME3
+```   
+Grep out list of all hosts queried that don't exist in the CB database:   
+```
+grep query get_dir.log | awk -F ":" '{print $4}'
+```   
+Grep out list of all hosts that were offline during the collection:   
+```
+grep offline get_dir.log | awk -F ":" '{print $4}'
+```   
+Grep out list of all hosts queried on which the requested path does not exist (may need to alter if path has spaces):   
+```
+grep -i path_not_found get_dir.log | awk -F " " '{print $9}'
+```
