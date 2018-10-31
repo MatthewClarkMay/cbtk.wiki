@@ -6,28 +6,29 @@ With the config file addition an incident responder will hopefully be able to pe
 
 ## Usage
 ```
-./get_dir.py -h
+$ ./get_dir.py -h
 usage: get_dir.py [-h] [-hn HOSTNAME] [-hl HOSTLIST] [-gd GET_DIRECTORY]
                   [-dst DSTPATH] [-r] [-lf LOGFILE]
 
-Interact with Carbon Black Response API
+Download entire directories from sensors using Carbon Black Response API
 
 optional arguments:
   -h, --help            show this help message and exit
   -hn HOSTNAME, --hostname HOSTNAME
-                        hostname
+                        Sensor hostname
   -hl HOSTLIST, --hostlist HOSTLIST
-                        hostlist
+                        Hostlist of sensors separated by newlines. Can contain
+                        hostnames, IPs or CIDR ranges.
   -gd GET_DIRECTORY, --get_directory GET_DIRECTORY
-                        Pull down every file in directory (backslashes in
-                        filepath must be escaped, and directories must end in
-                        a backslash) [C:\\Windows\\]
+                        Pull down every file in directory
+                        [C:/Windows/Prefetch]
   -dst DSTPATH, --dstpath DSTPATH
                         Destination directory path for storing retrieved files
-  -r, --recurse         Recursive flag for use with --list_direcrory and
-                        --get_directory
+  -r, --recurse         Recursive flag for use with --get_directory
   -lf LOGFILE, --logfile LOGFILE
                         Destination log file (defaults to cwd/get_dir.log)
+                        (does not truncate automatically with each program
+                        execution)
 ```   
 
 ## Examples   
@@ -42,11 +43,11 @@ Getting: SVCHOST.EXE-1B05CB32.pf
 All jobs finished - Exiting now
 ```   
 ### Multi Host
-NOTE: hostlist.txt is a simple text file of hostnames separated by a newline - The script will ignore blank lines and repeat hostnames.   
+NOTE: hostlist.txt is a simple text file of hostnames, IPs, CIDR ranges, or combination of all three separated by a newline - script will ignore blank lines.   
 ```
  ./get_dir.py -hl hostlist.txt -gd C:/Windows/Prefetch -dst ./pf
-Sensor query did not return any results - FAKEHOST
-Sensor is offline - ACMEOFFLINE
+Sensor query did not return any results - hostname:FAKEHOST
+Sensor is offline - ACMEOFFLINE derived from hostname:ACMEOFFLINE
 Downloading Directory Contents - ACME1: C:\Windows\Prefetch\
 Downloading Directory Contents - ACME2: C:\Windows\Prefetch\
 Downloading Directory Contents - ACME3: C:\Windows\Prefetch\
